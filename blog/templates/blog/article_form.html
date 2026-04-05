@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if object %}Modifier l'article{% else %}Créer un nouvel article{% endif %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{% if object %}Modifier l'article{% else %}Créer un nouvel article{% endif %}</h1>
+        <nav>
+            <a href="{% url 'article-list' %}">Retour à l'accueil</a>
+        </nav>
+    </header>
+
+    <main>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">{% if object %}Mettre à jour{% else %}Créer{% endif %}</button>
+        </form>
+    </main>
+</body>
+</html>

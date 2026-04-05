@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ object.titre }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>{{ object.titre }}</h1>
+        <nav>
+            <a href="{% url 'article-list' %}">Retour à l'accueil</a> |
+            <a href="{% url 'article-update' object.pk %}">Modifier</a> |
+            <a href="{% url 'article-delete' object.pk %}">Supprimer</a>
+        </nav>
+    </header>
+
+    <main>
+        <p>Publié par {{ object.auteur }} le {{ object.date_publication|date:"d/m/Y H:i" }}</p>
+        {% if object.image %}
+            <img src="{{ object.image.url }}" alt="{{ object.titre }}" width="400">
+        {% endif %}
+        <div>
+            <p>{{ object.contenu }}</p>
+        </div>
+    </main>
+</body>
+</html>

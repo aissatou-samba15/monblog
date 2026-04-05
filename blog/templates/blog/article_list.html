@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog - Accueil</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Bienvenue sur mon Blog</h1>
+        <nav>
+            <a href="{% url 'article-create' %}">Créer un nouvel article</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Articles récents</h2>
+        <ul>
+            {% for article in object_list %}
+                <li>
+                    <h3><a href="{{ article.get_absolute_url }}">{{ article.titre }}</a></h3>
+                    <p>Publié par {{ article.auteur }} le {{ article.date_publication|date:"d/m/Y H:i" }}</p>
+                    {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.titre }}" width="200">
+                    {% endif %}
+                    <p>{{ article.contenu|truncatechars:150 }}</p>
+                    <p>
+                        <a href="{% url 'article-update' article.pk %}">Modifier</a> |
+                        <a href="{% url 'article-delete' article.pk %}">Supprimer</a>
+                    </p>
+                </li>
+            {% empty %}
+                <li>Aucun article pour le moment.</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
