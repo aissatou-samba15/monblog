@@ -1,0 +1,22 @@
+# Python
+*.pyc
+__pycache__/
+
+# Environnement virtuel
+env/
+monenv/
+
+# Base de données
+db.sqlite3
+
+# Logs
+*.log
+
+# Media uploads (optionnel si tu veux inclure les images)
+# media/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
